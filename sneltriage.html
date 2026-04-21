@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sneltriage Form</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .form-section { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Sneltriage Form Application</h1>
+    <form id="triageForm">
+        <div class="form-section">
+            <h2>ABCDE Triage System</h2>
+            <label for="airway">A - Airway:</label>
+            <input type="text" id="airway" name="airway"><br>
+            <label for="breathing">B - Breathing:</label>
+            <input type="text" id="breathing" name="breathing"><br>
+            <label for="circulation">C - Circulation:</label>
+            <input type="text" id="circulation" name="circulation"><br>
+            <label for="disability">D - Disability:</label>
+            <input type="text" id="disability" name="disability"><br>
+            <label for="exposure">E - Exposure:</label>
+            <input type="text" id="exposure" name="exposure"><br>
+        </div>
+
+        <div class="form-section">
+            <h2>NEWS-2 Score</h2>
+            <label for="respiratoryRate">Respiratory Rate:</label>
+            <input type="number" id="respiratoryRate" name="respiratoryRate"><br>
+            <label for="oxygenSaturation">Oxygen Saturation:</label>
+            <input type="number" id="oxygenSaturation" name="oxygenSaturation"><br>
+            <label for="systolicBP">Systolic Blood Pressure:</label>
+            <input type="number" id="systolicBP" name="systolicBP"><br>
+            <label for="heartRate">Heart Rate:</label>
+            <input type="number" id="heartRate" name="heartRate"><br>
+            <label for="temperature">Temperature:</label>
+            <input type="number" id="temperature" name="temperature"><br>
+            <label for="levelOfConciousness">Level of Consciousness:</label>
+            <input type="text" id="levelOfConciousness" name="levelOfConciousness"><br>
+        </div>
+
+        <button type="button" onclick="exportToPDF()">Export to PDF</button>
+    </form>
+
+    <script>
+        function exportToPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            doc.text('Sneltriage Form Data', 10, 10);
+            doc.text(JSON.stringify(Object.fromEntries(new FormData(document.getElementById('triageForm'))), null, 2), 10, 20);
+            doc.save('sneltriage.pdf');
+        }
+    </script>
+</body>
+</html>
